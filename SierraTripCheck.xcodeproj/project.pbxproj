@@ -1,0 +1,429 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10C8DBE3F45550A6F26CF156 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 669CB39F17C4D441C7D05819 /* DemoData.swift */; };
+		34A6779519217C0C72FA4FA9 /* TripViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC02B74D22B0C30F29B8C83 /* TripViewModel.swift */; };
+		368ECC9C6E80644A72DC960C /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA91AD0CF07E4EAC2A2461 /* WeatherService.swift */; };
+		40FA5F59E447878E9D7196E3 /* SierraTripCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E492AAC7CFB161F4276B2198 /* SierraTripCheckTests.swift */; };
+		4E1661D5D4A6AD11CE5934BF /* Networking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AC1630F50DB069C9E1333 /* Networking.swift */; };
+		7323995C38DDCF80A96D3C7C /* SierraTripCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */; };
+		867AAE9F6976FFFA0B928797 /* RoadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878AC405C40E1AE0EDEB56F5 /* RoadService.swift */; };
+		C416B3A7129E92CB2C9CAFB1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5E4B662CA129F59CEFEF19 /* ContentView.swift */; };
+		DCE3F044382A656082527E68 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AA924343636BB2B591C10D /* Models.swift */; };
+		E6E2D37F1E0FFDD9EABF8F94 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0630B3B32B9006094D89004 /* Scoring.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EDC1016D201D2B58038E78E2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6B2ED1C637729F1124D9AD09 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4BA79A3367CBFCF730140F1E;
+			remoteInfo = SierraTripCheck;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		028AC1630F50DB069C9E1333 /* Networking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Networking.swift; sourceTree = "<group>"; };
+		0E5E4B662CA129F59CEFEF19 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SierraTripCheckApp.swift; sourceTree = "<group>"; };
+		1EC02B74D22B0C30F29B8C83 /* TripViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripViewModel.swift; sourceTree = "<group>"; };
+		42AA924343636BB2B591C10D /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		669CB39F17C4D441C7D05819 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
+		878AC405C40E1AE0EDEB56F5 /* RoadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadService.swift; sourceTree = "<group>"; };
+		C6DA91AD0CF07E4EAC2A2461 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		E0630B3B32B9006094D89004 /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
+		E492AAC7CFB161F4276B2198 /* SierraTripCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SierraTripCheckTests.swift; sourceTree = "<group>"; };
+		EF758EEC49D62D1C5B766A67 /* SierraTripCheck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SierraTripCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F18C5B425FCC0F2E4BAA7893 /* SierraTripCheckTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SierraTripCheckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2BD66F667E925D4CF6E7A88A = {
+			isa = PBXGroup;
+			children = (
+				33BA768D561BE447CDBE440B /* SierraTripCheck */,
+				7093DFC40DB95E2DB2EED722 /* SierraTripCheckTests */,
+				89340D37E52732BFC8790183 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		33BA768D561BE447CDBE440B /* SierraTripCheck */ = {
+			isa = PBXGroup;
+			children = (
+				0E5E4B662CA129F59CEFEF19 /* ContentView.swift */,
+				669CB39F17C4D441C7D05819 /* DemoData.swift */,
+				42AA924343636BB2B591C10D /* Models.swift */,
+				028AC1630F50DB069C9E1333 /* Networking.swift */,
+				878AC405C40E1AE0EDEB56F5 /* RoadService.swift */,
+				E0630B3B32B9006094D89004 /* Scoring.swift */,
+				1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */,
+				1EC02B74D22B0C30F29B8C83 /* TripViewModel.swift */,
+				C6DA91AD0CF07E4EAC2A2461 /* WeatherService.swift */,
+			);
+			path = SierraTripCheck;
+			sourceTree = "<group>";
+		};
+		7093DFC40DB95E2DB2EED722 /* SierraTripCheckTests */ = {
+			isa = PBXGroup;
+			children = (
+				E492AAC7CFB161F4276B2198 /* SierraTripCheckTests.swift */,
+			);
+			path = SierraTripCheckTests;
+			sourceTree = "<group>";
+		};
+		89340D37E52732BFC8790183 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EF758EEC49D62D1C5B766A67 /* SierraTripCheck.app */,
+				F18C5B425FCC0F2E4BAA7893 /* SierraTripCheckTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4BA79A3367CBFCF730140F1E /* SierraTripCheck */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA1048EBE81E3D48EC5465CF /* Build configuration list for PBXNativeTarget "SierraTripCheck" */;
+			buildPhases = (
+				42FC3CC3E8DE9C725C7099DB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SierraTripCheck;
+			packageProductDependencies = (
+			);
+			productName = SierraTripCheck;
+			productReference = EF758EEC49D62D1C5B766A67 /* SierraTripCheck.app */;
+			productType = "com.apple.product-type.application";
+		};
+		880C71BFE610D6B22319A7CB /* SierraTripCheckTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18276E2DB5AE08EE0ABE6528 /* Build configuration list for PBXNativeTarget "SierraTripCheckTests" */;
+			buildPhases = (
+				E00F62D33EE86B2BA4D0377D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F439DCBFBF66EB48C1009778 /* PBXTargetDependency */,
+			);
+			name = SierraTripCheckTests;
+			packageProductDependencies = (
+			);
+			productName = SierraTripCheckTests;
+			productReference = F18C5B425FCC0F2E4BAA7893 /* SierraTripCheckTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6B2ED1C637729F1124D9AD09 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = 2738DC962C2E5B9F09916CC1 /* Build configuration list for PBXProject "SierraTripCheck" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2BD66F667E925D4CF6E7A88A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 89340D37E52732BFC8790183 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4BA79A3367CBFCF730140F1E /* SierraTripCheck */,
+				880C71BFE610D6B22319A7CB /* SierraTripCheckTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		42FC3CC3E8DE9C725C7099DB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C416B3A7129E92CB2C9CAFB1 /* ContentView.swift in Sources */,
+				10C8DBE3F45550A6F26CF156 /* DemoData.swift in Sources */,
+				DCE3F044382A656082527E68 /* Models.swift in Sources */,
+				4E1661D5D4A6AD11CE5934BF /* Networking.swift in Sources */,
+				867AAE9F6976FFFA0B928797 /* RoadService.swift in Sources */,
+				E6E2D37F1E0FFDD9EABF8F94 /* Scoring.swift in Sources */,
+				7323995C38DDCF80A96D3C7C /* SierraTripCheckApp.swift in Sources */,
+				34A6779519217C0C72FA4FA9 /* TripViewModel.swift in Sources */,
+				368ECC9C6E80644A72DC960C /* WeatherService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00F62D33EE86B2BA4D0377D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40FA5F59E447878E9D7196E3 /* SierraTripCheckTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F439DCBFBF66EB48C1009778 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4BA79A3367CBFCF730140F1E /* SierraTripCheck */;
+			targetProxy = EDC1016D201D2B58038E78E2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		39D3DD905ACA02C991076E60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = T2N6RA2S89;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sierra Trip Check";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.joecieplinski.sierratripcheck;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5B4AAF8366394FC5759C5025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8B9F81CA97DC36C9A8E9792D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SierraTripCheckTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SierraTripCheck.app/SierraTripCheck";
+			};
+			name = Release;
+		};
+		9CA1E4EE7DFB2E9D42853499 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BA693012EF551FECCF0C3746 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SierraTripCheckTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SierraTripCheck.app/SierraTripCheck";
+			};
+			name = Debug;
+		};
+		DC117097F6A1C056A5E78795 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = T2N6RA2S89;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sierra Trip Check";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.joecieplinski.sierratripcheck;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		18276E2DB5AE08EE0ABE6528 /* Build configuration list for PBXNativeTarget "SierraTripCheckTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA693012EF551FECCF0C3746 /* Debug */,
+				8B9F81CA97DC36C9A8E9792D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2738DC962C2E5B9F09916CC1 /* Build configuration list for PBXProject "SierraTripCheck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B4AAF8366394FC5759C5025 /* Debug */,
+				9CA1E4EE7DFB2E9D42853499 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BA1048EBE81E3D48EC5465CF /* Build configuration list for PBXNativeTarget "SierraTripCheck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC117097F6A1C056A5E78795 /* Debug */,
+				39D3DD905ACA02C991076E60 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6B2ED1C637729F1124D9AD09 /* Project object */;
+}
