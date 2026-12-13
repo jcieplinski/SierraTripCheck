@@ -18,17 +18,31 @@ enum TripMapRoute {
     static let deathValley = MapStop(id: "dv", name: "Death Valley (Furnace Creek)",
                                      coordinate: .init(latitude: 36.4614, longitude: -116.8661), isWaypoint: true)
 
+    static let reno = MapStop(id: "reno", name: "Reno",
+                              coordinate: .init(latitude: 39.5296, longitude: -119.8138), isWaypoint: true)
+
     private static let waypointIDs: Set<String> = ["echo", "min", "bri", "lonepine"]
 
-    private static func stop(_ p: RoutePoint) -> MapStop {
+    /// Points only visited on the US-50 route over Echo Summit and Lake Tahoe.
+    private static let us50OnlyIDs: Set<String> = ["plv", "echo", "slt", "spo"]
+
+    private static func stop(_ p: RoutePoint, waypoint: Bool? = nil) -> MapStop {
         MapStop(id: p.id, name: p.name, coordinate: .init(latitude: p.latitude, longitude: p.longitude),
-                isWaypoint: waypointIDs.contains(p.id))
+                isWaypoint: waypoint ?? waypointIDs.contains(p.id))
     }
 
     /// Full trip in driving order. Outbound is San Francisco to Death Valley; the return is the same
-    /// road run backwards. (The I-80 Donner alternative is not part of the mapped route.)
-    static func stops(reversed: Bool) -> [MapStop] {
-        let outbound = [sanFrancisco] + RouteCatalog.core.map(stop) + RouteCatalog.southbound.map(stop) + [deathValley]
+    /// road run backwards. With `viaDonner`, the Sierra crossing is I-80 over Donner Summit to Reno,
+    /// then US-395 south through Carson Valley, instead of US-50 over Echo Summit.
+    static func stops(reversed: Bool, viaDonner: Bool) -> [MapStop] {
+        let crossing: [MapStop]
+        if viaDonner {
+            let rest = RouteCatalog.core.filter { !us50OnlyIDs.contains($0.id) }.map { stop($0) }
+            crossing = [stop(RouteCatalog.donner, waypoint: true), reno] + rest
+        } else {
+            crossing = RouteCatalog.core.map { stop($0) }
+        }
+        let outbound = [sanFrancisco] + crossing + RouteCatalog.southbound.map { stop($0) } + [deathValley]
         return reversed ? outbound.reversed() : outbound
     }
 }
@@ -41,8 +55,11 @@ struct MapTab: View {
     @State private var segments: [[CLLocationCoordinate2D]] = []
     @State private var isRouting = false
 
-    private var stops: [MapStop] { TripMapRoute.stops(reversed: vm.reversed) }
-    private var title: String { vm.reversed ? "Death Valley to San Francisco" : "San Francisco to Death Valley" }
+    private var stops: [MapStop] { TripMapRoute.stops(reversed: vm.reversed, viaDonner: vm.includeDonner) }
+    private var title: String {
+        let base = vm.reversed ? "Death Valley to San Francisco" : "San Francisco to Death Valley"
+        return vm.includeDonner ? base + " via I-80 / Reno" : base
+    }
 
     var body: some View {
         NavigationStack {
@@ -78,7 +95,7 @@ struct MapTab: View {
             .navigationTitle("Map")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .task(id: vm.reversed) { await loadRoute() }
+        .task(id: "\(vm.reversed)-\(vm.includeDonner)") { await loadRoute() }
     }
 
     // MARK: Routing
