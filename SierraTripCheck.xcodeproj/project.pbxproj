@@ -14,6 +14,7 @@
 		4E1661D5D4A6AD11CE5934BF /* Networking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AC1630F50DB069C9E1333 /* Networking.swift */; };
 		7323995C38DDCF80A96D3C7C /* SierraTripCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */; };
 		867AAE9F6976FFFA0B928797 /* RoadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878AC405C40E1AE0EDEB56F5 /* RoadService.swift */; };
+		AE6D908630CE4DE300122E17 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = AE6D908230CE487100122E17 /* AppIcon.icon */; };
 		C416B3A7129E92CB2C9CAFB1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5E4B662CA129F59CEFEF19 /* ContentView.swift */; };
 		DCE3F044382A656082527E68 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AA924343636BB2B591C10D /* Models.swift */; };
 		E6E2D37F1E0FFDD9EABF8F94 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0630B3B32B9006094D89004 /* Scoring.swift */; };
@@ -37,7 +38,7 @@
 		42AA924343636BB2B591C10D /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		669CB39F17C4D441C7D05819 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 		878AC405C40E1AE0EDEB56F5 /* RoadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadService.swift; sourceTree = "<group>"; };
-		AE6D908230CE487100122E17 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = AppIcon.icon; path = SierraTripCheck/AppIcon.icon; sourceTree = "<group>"; };
+		AE6D908230CE487100122E17 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		C6DA91AD0CF07E4EAC2A2461 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
 		E0630B3B32B9006094D89004 /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
 		E492AAC7CFB161F4276B2198 /* SierraTripCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SierraTripCheckTests.swift; sourceTree = "<group>"; };
@@ -49,7 +50,6 @@
 		2BD66F667E925D4CF6E7A88A = {
 			isa = PBXGroup;
 			children = (
-				AE6D908230CE487100122E17 /* AppIcon.icon */,
 				33BA768D561BE447CDBE440B /* SierraTripCheck */,
 				7093DFC40DB95E2DB2EED722 /* SierraTripCheckTests */,
 				89340D37E52732BFC8790183 /* Products */,
@@ -59,6 +59,7 @@
 		33BA768D561BE447CDBE440B /* SierraTripCheck */ = {
 			isa = PBXGroup;
 			children = (
+				AE6D908230CE487100122E17 /* AppIcon.icon */,
 				0E5E4B662CA129F59CEFEF19 /* ContentView.swift */,
 				669CB39F17C4D441C7D05819 /* DemoData.swift */,
 				42AA924343636BB2B591C10D /* Models.swift */,
@@ -97,6 +98,7 @@
 			buildConfigurationList = BA1048EBE81E3D48EC5465CF /* Build configuration list for PBXNativeTarget "SierraTripCheck" */;
 			buildPhases = (
 				42FC3CC3E8DE9C725C7099DB /* Sources */,
+				AE6D908530CE4DDD00122E17 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -156,6 +158,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		AE6D908530CE4DDD00122E17 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE6D908630CE4DE300122E17 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		42FC3CC3E8DE9C725C7099DB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -195,8 +208,7 @@
 		39D3DD905ACA02C991076E60 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = T2N6RA2S89;
 				ENABLE_APP_SANDBOX = YES;
@@ -389,8 +401,7 @@
 		DC117097F6A1C056A5E78795 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = T2N6RA2S89;
 				ENABLE_APP_SANDBOX = YES;
