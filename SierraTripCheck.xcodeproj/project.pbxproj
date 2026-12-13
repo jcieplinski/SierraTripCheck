@@ -16,6 +16,7 @@
 		867AAE9F6976FFFA0B928797 /* RoadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878AC405C40E1AE0EDEB56F5 /* RoadService.swift */; };
 		AE6D908630CE4DE300122E17 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = AE6D908230CE487100122E17 /* AppIcon.icon */; };
 		AE6D908830CE600600122E17 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AE6D908730CE600600122E17 /* Media.xcassets */; };
+		A1B2C3D4E5F60718293A4B5C /* MapTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* MapTab.swift */; };
 		C416B3A7129E92CB2C9CAFB1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5E4B662CA129F59CEFEF19 /* ContentView.swift */; };
 		DCE3F044382A656082527E68 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AA924343636BB2B591C10D /* Models.swift */; };
 		E6E2D37F1E0FFDD9EABF8F94 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0630B3B32B9006094D89004 /* Scoring.swift */; };
@@ -33,6 +34,7 @@
 
 /* Begin PBXFileReference section */
 		028AC1630F50DB069C9E1333 /* Networking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Networking.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5D /* MapTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapTab.swift; sourceTree = "<group>"; };
 		0E5E4B662CA129F59CEFEF19 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SierraTripCheckApp.swift; sourceTree = "<group>"; };
 		1EC02B74D22B0C30F29B8C83 /* TripViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripViewModel.swift; sourceTree = "<group>"; };
@@ -63,6 +65,7 @@
 			children = (
 				AE6D908230CE487100122E17 /* AppIcon.icon */,
 				0E5E4B662CA129F59CEFEF19 /* ContentView.swift */,
+				A1B2C3D4E5F60718293A4B5D /* MapTab.swift */,
 				669CB39F17C4D441C7D05819 /* DemoData.swift */,
 				42AA924343636BB2B591C10D /* Models.swift */,
 				028AC1630F50DB069C9E1333 /* Networking.swift */,
@@ -179,6 +182,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C416B3A7129E92CB2C9CAFB1 /* ContentView.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* MapTab.swift in Sources */,
 				10C8DBE3F45550A6F26CF156 /* DemoData.swift in Sources */,
 				DCE3F044382A656082527E68 /* Models.swift in Sources */,
 				4E1661D5D4A6AD11CE5934BF /* Networking.swift in Sources */,

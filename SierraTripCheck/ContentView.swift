@@ -38,6 +38,9 @@ struct ContentView: View {
             PointsTab(vm: vm)
                 .tabItem { Label("Points", systemImage: "mappin.and.ellipse") }
 
+            MapTab(vm: vm)
+                .tabItem { Label("Map", systemImage: "map.fill") }
+
             ScheduleTab()
                 .tabItem { Label("Schedule", systemImage: "calendar") }
         }
