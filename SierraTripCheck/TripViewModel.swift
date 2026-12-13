@@ -5,7 +5,7 @@ import Observation
 @Observable
 final class TripViewModel {
     var departure: Date = TripViewModel.defaultDeparture()
-    var durationHours = 9
+    var durationHours = 6
     var includeDonner = false
     var mode: DataMode = .live
 

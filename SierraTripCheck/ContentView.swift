@@ -90,6 +90,7 @@ struct ControlsCard: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(.background, in: RoundedRectangle(cornerRadius: 14))
     }
@@ -154,17 +155,21 @@ struct ManualCard: View {
             Toggle("I see a closure or hold on my route in QuickMap, NVRoads or the CHP feed", isOn: $manualClosure)
             Text("Storm closures and CHP holds can appear on QuickMap before they reach the data feeds. Turning this on forces NO-GO.")
                 .font(.caption).foregroundStyle(.secondary)
-            HStack {
-                Link("QuickMap", destination: URL(string: "https://quickmap.dot.ca.gov/")!)
-                Spacer()
-                Link("NVRoads", destination: URL(string: "https://www.nvroads.com/")!)
-                Spacer()
-                Link("NWS Reno", destination: URL(string: "https://www.weather.gov/rev/")!)
-                Spacer()
-                Link("NWS Sacramento", destination: URL(string: "https://www.weather.gov/sto/")!)
+            VStack(spacing: 6) {
+                HStack {
+                    Link("QuickMap", destination: URL(string: "https://quickmap.dot.ca.gov/")!)
+                    Spacer()
+                    Link("NVRoads", destination: URL(string: "https://www.nvroads.com/")!)
+                }
+                HStack {
+                    Link("NWS Reno", destination: URL(string: "https://www.weather.gov/rev/")!)
+                    Spacer()
+                    Link("NWS Sacramento", destination: URL(string: "https://www.weather.gov/sto/")!)
+                }
             }
             .font(.footnote)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(.background, in: RoundedRectangle(cornerRadius: 14))
     }
@@ -210,21 +215,41 @@ struct RoadsSection: View {
             Text("No chain-control points reported for US-50 or US-395 on this route.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
-        ForEach(r.chain.sorted { $0.level > $1.level }) { s in
-            HStack(alignment: .top) {
-                Text(s.level.label)
-                    .font(.caption.bold())
-                    .padding(.horizontal, 8).padding(.vertical, 2)
-                    .background(s.level.color.opacity(0.18), in: Capsule())
-                    .foregroundStyle(s.level.color)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("\(s.route == "395" ? "US-395" : "US-\(s.route)") \(s.location)").font(.footnote)
+        let deduped = dedupedChain(r.chain)
+        LazyVStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(deduped.enumerated()), id: \.offset) { _, s in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(s.level.label)
+                        .font(.caption.bold())
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .padding(.horizontal, 8).padding(.vertical, 2)
+                        .background(s.level.color.opacity(0.18), in: Capsule())
+                        .foregroundStyle(s.level.color)
+                    Text("\(s.route == "395" ? "US-395" : "US-\(s.route)") \(s.location)")
+                        .font(.footnote)
+                        .lineLimit(2)
+                        .truncationMode(.tail)
                     if !s.detail.isEmpty {
-                        Text(s.detail).font(.caption2).foregroundStyle(.secondary)
+                        Text(s.detail)
+                            .font(.caption2).foregroundStyle(.secondary)
+                            .lineLimit(2)
+                            .truncationMode(.tail)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+    }
+
+    private func dedupedChain(_ chain: [ChainSign]) -> [ChainSign] {
+        var seen = Set<String>()
+        var out: [ChainSign] = []
+        for s in chain.sorted(by: { $0.level > $1.level }) {
+            let key = "\(s.route)|\(s.location)|\(s.level.rawValue)|\(s.detail)"
+            if seen.insert(key).inserted { out.append(s) }
+        }
+        return out
     }
 
     @ViewBuilder
@@ -234,16 +259,23 @@ struct RoadsSection: View {
             Text("No planned lane or full closures found on US-50 or US-395 for your window.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
-        ForEach(r.closures.prefix(12)) { c in
+        let shown = Array(r.closures.prefix(12))
+        ForEach(Array(shown.enumerated()), id: \.offset) { _, c in
             VStack(alignment: .leading, spacing: 1) {
                 Text("\(c.isFull ? "FULL CLOSURE" : "Lane closure") | \(c.route == "395" ? "US-395" : "US-\(c.route)") \(c.direction)")
                     .font(.footnote.bold())
                     .foregroundStyle(c.isFull ? Color.red : Color.primary)
+                    .lineLimit(2)
+                    .truncationMode(.tail)
                 Text("\(c.from)\(c.to.isEmpty ? "" : " to \(c.to)") | \(c.work)")
                     .font(.caption)
+                    .lineLimit(2)
+                    .truncationMode(.tail)
                 Text("\(Fmt.when(c.start)) to \(c.end.map { Fmt.when($0) } ?? "indefinite")")
                     .font(.caption2).foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         if r.closures.count > 12 {
             Text("+ \(r.closures.count - 12) more").font(.caption).foregroundStyle(.secondary)
@@ -259,13 +291,24 @@ struct RoadsSection: View {
         } else if r.nv.isEmpty && r.errors["Nevada 511"] == nil {
             Text("No matching Nevada road-condition records.").font(.footnote).foregroundStyle(.secondary)
         }
-        ForEach(r.nv) { c in
+        ForEach(Array(r.nv.enumerated()), id: \.offset) { _, c in
             VStack(alignment: .leading, spacing: 1) {
                 Text("\(c.roadway) | \(c.status)")
                     .font(.footnote.bold()).foregroundStyle(c.level == .none ? Color.primary : c.level.color)
-                if !c.location.isEmpty { Text(c.location).font(.caption) }
-                if !c.secondary.isEmpty { Text(c.secondary.joined(separator: "; ")).font(.caption2).foregroundStyle(.secondary) }
+                    .lineLimit(2)
+                    .truncationMode(.tail)
+                if !c.location.isEmpty {
+                    Text(c.location).font(.caption)
+                        .lineLimit(2)
+                        .truncationMode(.tail)
+                }
+                if !c.secondary.isEmpty {
+                    Text(c.secondary.joined(separator: "; ")).font(.caption2).foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .truncationMode(.tail)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -277,6 +320,9 @@ struct RoadsSection: View {
                 Label("\(l.route): \(l.text)", systemImage: l.isClosure ? "exclamationmark.triangle.fill" : "info.circle")
                     .font(.caption)
                     .foregroundStyle(l.isClosure ? Color.orange : Color.primary)
+                    .lineLimit(2)
+                    .truncationMode(.tail)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
