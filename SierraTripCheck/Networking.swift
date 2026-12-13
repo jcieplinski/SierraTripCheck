@@ -94,6 +94,16 @@ enum Fmt {
     }()
 
     static func when(_ d: Date) -> String { local.string(from: d) }
+
+    static func route(_ r: String) -> String {
+        switch r {
+        case "395": return "US-395"
+        case "50": return "US-50"
+        case "80": return "I-80"
+        case "190": return "CA-190"
+        default: return "Route \(r)"
+        }
+    }
 }
 
 // MARK: - Keychain (for the optional Nevada 511 developer key)

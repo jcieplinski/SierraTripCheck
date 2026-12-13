@@ -65,6 +65,7 @@ struct LCSRecord: Decodable {
         struct Code1022: Decodable { let isCode1022: FlexString? }
         let closureID: FlexString?
         let closureTimestamp: Stamp?
+        let facility: FlexString?
         let typeOfClosure: FlexString?
         let typeOfWork: FlexString?
         let lanesClosed: FlexString?
@@ -116,6 +117,7 @@ enum RoadService {
         async let r50 = capture { try await loadReport(route: "50", includeDonner: includeDonner) }
         async let r395 = capture { try await loadReport(route: "395", includeDonner: includeDonner) }
         async let r80 = capture { try await loadReport(route: "80", includeDonner: includeDonner) }
+        async let r190 = capture { try await loadReport(route: "190", includeDonner: includeDonner) }
 
         let resCC3 = await cc3
         let resCC9 = await cc9
@@ -125,6 +127,7 @@ enum RoadService {
         let resR50 = await r50
         let resR395 = await r395
         let resR80 = await r80
+        let resR190 = await r190
 
         var errors: [String: String] = [:]
         func value<T>(_ r: Result<T, Error>, _ label: String) -> T? {
@@ -148,6 +151,7 @@ enum RoadService {
         snap.report += value(resR50, "Caltrans road report US-50") ?? []
         snap.report += value(resR395, "Caltrans road report US-395") ?? []
         snap.report += value(resR80, "Caltrans road report I-80") ?? []
+        snap.report += value(resR190, "Caltrans road report CA-190") ?? []
         snap.errors = errors
         snap.fetchedAt = Date()
         return snap
@@ -171,10 +175,16 @@ enum RoadService {
         for entry in f.data {
             let r = entry.cc
             let route = digits(r.location?.route?.value)
-            guard route == "50" || route == "395" || (includeDonner && route == "80") else { continue }
+            guard route == "50" || route == "395" || route == "190" || (includeDonner && route == "80") else { continue }
             if route == "395" {
-                // Only the stretch from the Nevada line down to Bridgeport.
-                guard let lat = Double(r.location?.latitude?.value ?? ""), lat >= 38.2 else { continue }
+                // The stretch from the Nevada line south through Bridgeport to Lone Pine (covers both
+                // the overnight-in-Bridgeport leg and the next day's drive toward Death Valley).
+                guard let lat = Double(r.location?.latitude?.value ?? ""), lat >= 36.2 else { continue }
+            }
+            if route == "190" {
+                // CA-190 is non-contiguous; only keep the Death Valley / Panamint segment, not the
+                // separate stretch far to the west near Porterville.
+                guard let lon = Double(r.location?.longitude?.value ?? ""), lon >= -117.6 else { continue }
             }
             if (r.inService?.value.lowercased() ?? "true") == "false" { continue }
             let raw = r.statusData?.status?.value ?? "Not Reported"
@@ -207,9 +217,12 @@ enum RoadService {
             let r = entry.lcs
             guard let c = r.closure, let b = r.location?.begin else { continue }
             let route = digits(b.beginRoute?.value)
-            guard route == "50" || route == "395" || (includeDonner && route == "80") else { continue }
+            guard route == "50" || route == "395" || route == "190" || (includeDonner && route == "80") else { continue }
             if route == "395" {
-                guard let lat = Double(b.beginLatitude?.value ?? ""), lat >= 38.2 else { continue }
+                guard let lat = Double(b.beginLatitude?.value ?? ""), lat >= 36.2 else { continue }
+            }
+            if route == "190" {
+                guard let lon = Double(b.beginLongitude?.value ?? ""), lon >= -117.6 else { continue }
             }
             if c.code1022?.isCode1022?.value.lowercased() == "true" { continue }   // cancelled
             if c.code1098?.isCode1098?.value.lowercased() == "true" { continue }   // ended
@@ -229,11 +242,12 @@ enum RoadService {
                                    type: type,
                                    work: c.typeOfWork?.value ?? "",
                                    lanes: c.lanesClosed?.value ?? "",
+                                   facility: c.facility?.value ?? "",
                                    start: start,
                                    end: end,
                                    isFull: type.lowercased().contains("full")))
         }
-        return out.sorted { $0.isFull && !$1.isFull }
+        return out.sorted { $0.blocksTravel && !$1.blocksTravel }
     }
 
     // MARK: Nevada 511 (optional, needs a free developer key)
@@ -283,7 +297,9 @@ enum RoadService {
         var keywords: [String]
         switch route {
         case "50": keywords = ["El Dorado", "Echo", "Meyers", "Tahoe", "Placerville", "Pollock", "Sacramento Co", "Nevada State"]
-        case "395": keywords = ["Bridgeport", "Nevada State", "Walker", "Topaz", "Sonora Junction", "Coleville", "Antelope", "Devil", "Alpine Co"]
+        case "395": keywords = ["Bridgeport", "Nevada State", "Walker", "Topaz", "Sonora Junction", "Coleville", "Antelope", "Devil", "Alpine Co",
+                                 "Mono Co", "Conway", "Lee Vining", "June Lake", "Mammoth", "Inyo Co", "Bishop", "Big Pine", "Independence", "Lone Pine", "Olancha"]
+        case "190": keywords = ["Death Valley", "Panamint", "Towne Pass", "Stovepipe", "Inyo Co"]
         default:
             keywords = ["San Francisco Co", "Alameda Co", "Contra Costa Co", "Solano Co", "Yolo Co", "Sacramento Co"]
             if includeDonner { keywords += ["Placer Co", "Donner", "Nevada Co"] }
@@ -295,7 +311,7 @@ enum RoadService {
             guard seen.insert(line).inserted else { continue }
             let lower = line.lowercased()
             let isClosure = lower.contains("closed") || lower.contains("closure")
-            out.append(ReportLine(route: route == "80" ? "I-80" : "US-\(route)", text: line, isClosure: isClosure))
+            out.append(ReportLine(route: Fmt.route(route), text: line, isClosure: isClosure))
         }
         return Array(out.prefix(12))
     }

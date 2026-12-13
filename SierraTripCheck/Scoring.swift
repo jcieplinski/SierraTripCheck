@@ -69,28 +69,41 @@ enum Scoring {
         return PointScore(value: Double(s), why: why)
     }
 
-    static func verdict(points: [PointResult], roads: RoadSnapshot?, live: Bool, manualClosure: Bool) -> Verdict {
-        var reasons: [String] = []
-        var hard = false
-        var floorCaution = false
-
-        // Weather
+    /// Scores one leg's points, folding any hard-stop alerts into the shared `hard`/`reasons` state.
+    private static func legScore(_ points: [PointResult], label: String, hard: inout Bool, reasons: inout [String]) -> Double? {
         let scored = points.filter { $0.score.value != nil }
-        var score = 0.0
-        if !scored.isEmpty {
-            let vals = scored.compactMap { $0.score.value }.sorted(by: >)
-            score = vals[0] + 0.1 * vals.dropFirst().reduce(0, +)
-        }
+        guard !scored.isEmpty else { return nil }
         for p in scored {
             for a in p.alerts {
                 if isHardStopAlert(a.event) {
                     hard = true
-                    reasons.append("\(a.event) at \(p.point.name)")
+                    reasons.append("\(label): \(a.event) at \(p.point.name)")
                 } else if isWarningClass(a.event), (p.metrics?.snowWindowIn ?? 0) >= 6 {
                     hard = true
-                    reasons.append("\(a.event) with \(Int((p.metrics?.snowWindowIn ?? 0).rounded()))\" forecast at \(p.point.name)")
+                    reasons.append("\(label): \(a.event) with \(Int((p.metrics?.snowWindowIn ?? 0).rounded()))\" forecast at \(p.point.name)")
                 }
             }
+        }
+        let vals = scored.compactMap { $0.score.value }.sorted(by: >)
+        return vals[0] + 0.1 * vals.dropFirst().reduce(0, +)
+    }
+
+    static func verdict(points: [PointResult], roads: RoadSnapshot?, live: Bool, manualClosure: Bool,
+                        day1Label: String, day2Label: String) -> Verdict {
+        var reasons: [String] = []
+        var hard = false
+        var floorCaution = false
+
+        // Weather: day 1 and day 2 are scored separately so a clean travel day can't mask a bad
+        // day on the other leg, or vice versa, then combined into one trip-level score.
+        let day1 = points.filter { $0.day == 1 }
+        let day2 = points.filter { $0.day == 2 }
+        let score1 = legScore(day1, label: "Day 1 (\(day1Label))", hard: &hard, reasons: &reasons)
+        let score2 = legScore(day2, label: "Day 2 (\(day2Label))", hard: &hard, reasons: &reasons)
+        let legScores = [score1, score2].compactMap { $0 }.sorted(by: >)
+        var score = 0.0
+        if !legScores.isEmpty {
+            score = legScores[0] + 0.25 * legScores.dropFirst().reduce(0, +)
         }
 
         // Roads
@@ -99,12 +112,12 @@ enum Scoring {
             reasons.append("You reported a closure or hold on your route")
         }
         if let r = roads {
-            for c in r.closures where c.isFull {
+            for c in r.closures where c.blocksTravel {
                 hard = true
-                reasons.append("Full closure on \(c.route == "395" ? "US-395" : "US-\(c.route)") near \(c.from) (\(Fmt.when(c.start)) to \(c.end.map { Fmt.when($0) } ?? "indefinite"))")
+                reasons.append("Full closure on \(Fmt.route(c.route)) near \(c.from) (\(Fmt.when(c.start)) to \(c.end.map { Fmt.when($0) } ?? "indefinite"))")
             }
             if live {
-                let signLevels = r.chain.map { ($0.level, "\($0.route == "395" ? "US-395" : "US-\($0.route)") \($0.location)") }
+                let signLevels = r.chain.map { ($0.level, "\(Fmt.route($0.route)) \($0.location)") }
                 let nvLevels = r.nv.map { ($0.level, "NV \($0.roadway) \($0.location)") }
                 let all = signLevels + nvLevels
                 for (lvl, name) in all where lvl.isHard {
@@ -130,15 +143,16 @@ enum Scoring {
         }
 
         // Worst weather points, for the explanation
-        let worstPoints = scored.filter { ($0.score.value ?? 0) > 0 }
+        let worstPoints = (day1 + day2).filter { ($0.score.value ?? 0) > 0 }
             .sorted { ($0.score.value ?? 0) > ($1.score.value ?? 0) }
-            .prefix(3)
+            .prefix(4)
         for p in worstPoints {
-            reasons.append("\(p.point.name): \(p.score.why.joined(separator: "; "))")
+            let dayLabel = p.day == 1 ? "Day 1" : "Day 2"
+            reasons.append("\(dayLabel), \(p.point.name): \(p.score.why.joined(separator: "; "))")
         }
 
         let rounded = (score * 10).rounded() / 10
-        if scored.isEmpty && !hard {
+        if legScores.isEmpty && !hard {
             if !points.isEmpty && points.allSatisfy({ $0.error != nil }) {
                 reasons.insert("Weather data failed to load for every point: check your connection and pull to refresh.", at: 0)
             } else if reasons.isEmpty {
@@ -149,13 +163,13 @@ enum Scoring {
         }
         if hard || score >= 6 {
             return Verdict(level: .noGo, title: "NO-GO", score: rounded, reasons: reasons,
-                           advice: "Shift to a clear day before or after the storm and allow 24 to 48 hours for US-395 to reopen. Do not start the 395 leg if closure or whiteout notices are posted.")
+                           advice: "Shift to a clear day before or after the storm and allow 24 to 48 hours for US-395 to reopen, Bridgeport to Lone Pine. Do not start either leg if closure or whiteout notices are posted anywhere on the corridor.")
         }
         if score >= 3 || floorCaution {
             return Verdict(level: .caution, title: "GO WITH CAUTION", score: rounded, reasons: reasons,
-                           advice: "Leave early, carry chains, confirm a lodging fallback at South Lake Tahoe or Carson Valley, and re-check within 24 hours of departure.")
+                           advice: "Leave early, carry chains, confirm a lodging fallback along the corridor (Bishop, Mammoth, South Lake Tahoe or Carson Valley), and re-check both legs within 24 hours of each departure.")
         }
         return Verdict(level: .go, title: "GO", score: rounded, reasons: reasons,
-                       advice: "Still carry chains and re-check road status the morning you leave.")
+                       advice: "Still carry chains and re-check road status the morning of each leg before you leave.")
     }
 }

@@ -33,7 +33,27 @@ enum RouteCatalog {
     static let donner = RoutePoint(id: "don", name: "Donner Summit (I-80)", leg: "I-80", elevation: "7,239 ft",
                                    note: "Only on the I-80 to Reno alternative", latitude: 39.3170, longitude: -120.3280)
 
-    static let highPoints: Set<String> = ["echo", "spo", "don", "bri", "slt", "wal"]
+    /// South of Bridgeport to Death Valley. Ordered north to south; `returnSplitID` is where the
+    /// *return* trip's two days divide (everything from that point south is the short "day 1" home,
+    /// i.e. Death Valley to Lone Pine; everything before it joins `core` as the long "day 2" home).
+    static let southbound: [RoutePoint] = [
+        RoutePoint(id: "conway", name: "Conway Summit", leg: "US-395", elevation: "8,143 ft",
+                   note: "Steepest climb south of Bridgeport; first to ice and close", latitude: 38.0870, longitude: -119.1711),
+        RoutePoint(id: "leev", name: "Lee Vining / Mono Basin", leg: "US-395", elevation: "6,780 ft",
+                   note: "Open high desert; wind and black ice off the lake", latitude: 37.9586, longitude: -119.1220),
+        RoutePoint(id: "sherwin", name: "Mammoth / Sherwin Grade", leg: "US-395", elevation: "7,000 ft",
+                   note: "Heaviest snow totals on this leg; chain control common", latitude: 37.5960, longitude: -118.8720),
+        RoutePoint(id: "bishop", name: "Bishop", leg: "US-395", elevation: "4,150 ft",
+                   note: "Usually clear; last fuel and supplies before Death Valley", latitude: 37.3639, longitude: -118.3953),
+        RoutePoint(id: "lonepine", name: "Lone Pine", leg: "US-395", elevation: "3,727 ft",
+                   note: "Turnoff for CA-190 east to Death Valley", latitude: 36.6058, longitude: -118.0623),
+        RoutePoint(id: "panamint", name: "Towne Pass / Death Valley approach", leg: "CA-190", elevation: "4,956 ft",
+                   note: "Can ice overnight; flash-flood washouts possible after rain, even with no snow", latitude: 36.3850, longitude: -117.1800)
+    ]
+
+    static let returnSplitID = "lonepine"
+
+    static let highPoints: Set<String> = ["echo", "spo", "don", "bri", "slt", "wal", "conway", "sherwin", "panamint"]
 }
 
 // MARK: - Weather
@@ -77,6 +97,9 @@ struct PointResult: Identifiable {
     var periods: [ForecastPeriod] = []
     var error: String?
     var score: PointScore
+    /// Which leg of the trip this point was scored for. Assigned by TripViewModel, since the same
+    /// point can fall on either day depending on trip direction (outbound vs. the drive home).
+    var day: Int = 1
 }
 
 // MARK: - Roads
@@ -155,9 +178,17 @@ struct ClosureItem: Identifiable {
     let type: String
     let work: String
     let lanes: String
+    let facility: String
     let start: Date
     let end: Date?
+    /// Caltrans marks this "Full" per its own type code, which may just mean an ancillary facility (see below).
     let isFull: Bool
+
+    /// Rest areas, vista points, weigh stations and chain-up areas can show as "Full" closures
+    /// while the through lanes stay open; only count a closure as blocking if it isn't one of those.
+    private static let ancillaryFacilities = ["rest area", "vista point", "weigh station", "chain install area", "chain up area"]
+    var isAncillaryFacility: Bool { Self.ancillaryFacilities.contains { facility.lowercased().contains($0) } }
+    var blocksTravel: Bool { isFull && !isAncillaryFacility }
 }
 
 struct NVCondition: Identifiable {

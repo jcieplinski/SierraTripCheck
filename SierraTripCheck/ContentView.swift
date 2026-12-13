@@ -28,16 +28,38 @@ struct ContentView: View {
     @State private var showSettings = false
 
     var body: some View {
+        TabView {
+            HomeTab(vm: vm, manualClosure: $manualClosure, showSettings: $showSettings)
+                .tabItem { Label("Home", systemImage: "house.fill") }
+
+            RoadTab(vm: vm)
+                .tabItem { Label("Road", systemImage: "road.lanes") }
+
+            PointsTab(vm: vm)
+                .tabItem { Label("Points", systemImage: "mappin.and.ellipse") }
+
+            ScheduleTab()
+                .tabItem { Label("Schedule", systemImage: "calendar") }
+        }
+        .task { await vm.refresh() }
+        .sheet(isPresented: $showSettings) { SettingsView(vm: vm) }
+    }
+}
+
+// MARK: - Tabs
+
+struct HomeTab: View {
+    let vm: TripViewModel
+    @Binding var manualClosure: Bool
+    @Binding var showSettings: Bool
+
+    var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
                     ControlsCard(vm: vm)
                     VerdictCard(vm: vm, verdict: vm.verdict(manualClosure: manualClosure))
-                    ManualCard(manualClosure: $manualClosure)
-                    RoadsSection(vm: vm)
-                    PointsSection(vm: vm)
-                    ScheduleCard()
-                    PrepCard()
+                    ManualCard(vm: vm, manualClosure: $manualClosure)
                     Text("Decision aid only. Forecasts are uncertain and roads can close within hours. Always confirm with Caltrans QuickMap and Nevada 511 before you leave.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -54,8 +76,51 @@ struct ContentView: View {
                 }
             }
             .refreshable { await vm.refresh() }
-            .task { await vm.refresh() }
-            .sheet(isPresented: $showSettings) { SettingsView() }
+        }
+    }
+}
+
+struct RoadTab: View {
+    let vm: TripViewModel
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                RoadsSection(vm: vm)
+                    .padding()
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Road Status")
+            .refreshable { await vm.refresh() }
+        }
+    }
+}
+
+struct PointsTab: View {
+    let vm: TripViewModel
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                PointsSection(vm: vm)
+                    .padding()
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Points")
+            .refreshable { await vm.refresh() }
+        }
+    }
+}
+
+struct ScheduleTab: View {
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                ScheduleCard()
+                    .padding()
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Schedule")
         }
     }
 }
@@ -67,22 +132,28 @@ struct ControlsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            DatePicker("Depart (Pacific)", selection: $vm.departure, displayedComponents: [.date, .hourAndMinute])
+            DatePicker(vm.departureLabel, selection: $vm.departure, displayedComponents: [.date, .hourAndMinute])
                 .environment(\.timeZone, Fmt.pacific)
-            Stepper("Hours on the road: \(vm.durationHours)", value: $vm.durationHours, in: 4...16)
-            Picker("Data", selection: $vm.mode) {
-                ForEach(DataMode.allCases) { Text($0.label).tag($0) }
+            VStack(alignment: .leading, spacing: 0) {
+                Stepper("Day 1 hours on the road: \(vm.durationHours)", value: $vm.durationHours, in: 4...16)
+                Text("(\(vm.day1Label))")
+                    .font(.caption)
             }
-            Toggle("Also check Donner Summit (I-80 to Reno route)", isOn: $vm.includeDonner)
+            VStack(alignment: .leading, spacing: 0) {
+                Stepper("Day 2 hours on the road: \(vm.day2DurationHours)", value: $vm.day2DurationHours, in: 4...10)
+                Text("(\(vm.day2Label))")
+                    .font(.caption)
+            }
             HStack {
                 Button {
                     Task { await vm.refresh() }
                 } label: {
-                    Label("Check conditions", systemImage: "arrow.clockwise")
+                    Label("Check", systemImage: "arrow.clockwise")
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(vm.isLoading)
-                if vm.isLoading { ProgressView().padding(.leading, 6) }
+                ProgressView().padding(.leading, 6)
+                    .opacity(vm.isLoading ? 1.0 : 0.0)
                 Spacer()
                 if let t = vm.lastRefresh {
                     Text("Updated \(t.formatted(date: .omitted, time: .shortened))")
@@ -103,7 +174,7 @@ struct VerdictCard: View {
     let verdict: Verdict
 
     private var caption: String {
-        var s = "\(Fmt.when(vm.window.start)) to \(Fmt.when(vm.window.end))"
+        var s = "Day 1: \(Fmt.when(vm.window.start)) to \(Fmt.when(vm.window.end)) | Day 2: \(Fmt.when(vm.day2Window.start)) to \(Fmt.when(vm.day2Window.end))"
         if let score = verdict.score { s += String(format: " | risk score %.1f", score) }
         if vm.mode.isDemo { s += " | DEMO" }
         return s
@@ -149,11 +220,12 @@ struct BulletLabelStyle: LabelStyle {
 }
 
 struct ManualCard: View {
+    @Bindable var vm: TripViewModel
     @Binding var manualClosure: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Toggle("I see a closure or hold on my route in QuickMap, NVRoads or the CHP feed", isOn: $manualClosure)
-            Text("Storm closures and CHP holds can appear on QuickMap before they reach the data feeds. Turning this on forces NO-GO.")
+            Toggle("Also check Donner Summit (I-80 to Reno route)", isOn: $vm.includeDonner)
+            Text("Storm closures and CHP holds can appear on QuickMap before they reach the data feeds.")
                 .font(.caption).foregroundStyle(.secondary)
             VStack(spacing: 6) {
                 HStack {
@@ -182,7 +254,6 @@ struct RoadsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Road status").font(.headline)
             if let r = vm.roads {
                 if r.isDemo { Text("Demo data").font(.caption).foregroundStyle(.orange) }
                 chainBlock(r)
@@ -226,7 +297,7 @@ struct RoadsSection: View {
                         .padding(.horizontal, 8).padding(.vertical, 2)
                         .background(s.level.color.opacity(0.18), in: Capsule())
                         .foregroundStyle(s.level.color)
-                    Text("\(s.route == "395" ? "US-395" : "US-\(s.route)") \(s.location)")
+                    Text("\(Fmt.route(s.route)) \(s.location)")
                         .font(.footnote)
                         .lineLimit(2)
                         .truncationMode(.tail)
@@ -262,9 +333,9 @@ struct RoadsSection: View {
         let shown = Array(r.closures.prefix(12))
         ForEach(Array(shown.enumerated()), id: \.offset) { _, c in
             VStack(alignment: .leading, spacing: 1) {
-                Text("\(c.isFull ? "FULL CLOSURE" : "Lane closure") | \(c.route == "395" ? "US-395" : "US-\(c.route)") \(c.direction)")
+                Text("\(c.blocksTravel ? "FULL CLOSURE" : c.isAncillaryFacility ? "\(c.facility) closed (road stays open)" : "Lane closure") | \(Fmt.route(c.route)) \(c.direction)")
                     .font(.footnote.bold())
-                    .foregroundStyle(c.isFull ? Color.red : Color.primary)
+                    .foregroundStyle(c.blocksTravel ? Color.red : Color.primary)
                     .lineLimit(2)
                     .truncationMode(.tail)
                 Text("\(c.from)\(c.to.isEmpty ? "" : " to \(c.to)") | \(c.work)")
@@ -335,8 +406,16 @@ struct PointsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Along the route").font(.headline)
-            ForEach(vm.results) { PointCard(result: $0) }
+            let day1 = vm.results.filter { $0.day == 1 }
+            let day2 = vm.results.filter { $0.day == 2 }
+            if !day1.isEmpty {
+                Text("Day 1 — \(vm.day1Label)").font(.headline)
+                ForEach(day1) { PointCard(result: $0) }
+            }
+            if !day2.isEmpty {
+                Text("Day 2 — \(vm.day2Label)").font(.headline).padding(.top, day1.isEmpty ? 0 : 8)
+                ForEach(day2) { PointCard(result: $0) }
+            }
         }
     }
 }
@@ -467,6 +546,7 @@ struct PrepCard: View {
             CheckRow("Refundable lodging at South Lake Tahoe or Carson Valley as a fallback", key: "prep3")
             CheckRow("Told someone my route and expected arrival (cell coverage is patchy on 395)", key: "prep4")
             CheckRow("Leave early and plan to be off 395 before dark", key: "prep5")
+            CheckRow("Fuel up in Bishop or Lone Pine: services are sparse to and from Death Valley", key: "prep6")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -477,12 +557,27 @@ struct PrepCard: View {
 // MARK: - Settings
 
 struct SettingsView: View {
+    @Bindable var vm: TripViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var key = Keychain.get("ndotKey") ?? ""
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Toggle("Return trip (Death Valley back to San Francisco)", isOn: $vm.reversed)
+                } header: {
+                    Text("Trip Direction")
+                } footer: {
+                    Text("On: Day 1 is the short Death Valley to Lone Pine hop, and Day 2 is the long drive back through Bridgeport to San Francisco.")
+                }
+                Section {
+                    Picker("Data", selection: $vm.mode) {
+                        ForEach(DataMode.allCases) { Text($0.label).tag($0) }
+                    }
+                } header: {
+                    Text("Data Source")
+                }
                 Section {
                     SecureField("Developer key", text: $key)
                         .textInputAutocapitalization(.never)
@@ -498,13 +593,13 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button(role: .confirm) {
                         Keychain.set(key.trimmingCharacters(in: .whitespacesAndNewlines), for: "ndotKey")
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                 }
             }
         }

@@ -15,6 +15,7 @@
 		7323995C38DDCF80A96D3C7C /* SierraTripCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */; };
 		867AAE9F6976FFFA0B928797 /* RoadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878AC405C40E1AE0EDEB56F5 /* RoadService.swift */; };
 		AE6D908630CE4DE300122E17 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = AE6D908230CE487100122E17 /* AppIcon.icon */; };
+		AE6D908830CE600600122E17 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AE6D908730CE600600122E17 /* Media.xcassets */; };
 		C416B3A7129E92CB2C9CAFB1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5E4B662CA129F59CEFEF19 /* ContentView.swift */; };
 		DCE3F044382A656082527E68 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AA924343636BB2B591C10D /* Models.swift */; };
 		E6E2D37F1E0FFDD9EABF8F94 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0630B3B32B9006094D89004 /* Scoring.swift */; };
@@ -39,6 +40,7 @@
 		669CB39F17C4D441C7D05819 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 		878AC405C40E1AE0EDEB56F5 /* RoadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadService.swift; sourceTree = "<group>"; };
 		AE6D908230CE487100122E17 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		AE6D908730CE600600122E17 /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Media.xcassets; sourceTree = "<group>"; };
 		C6DA91AD0CF07E4EAC2A2461 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
 		E0630B3B32B9006094D89004 /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
 		E492AAC7CFB161F4276B2198 /* SierraTripCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SierraTripCheckTests.swift; sourceTree = "<group>"; };
@@ -69,6 +71,7 @@
 				1CF52FB43BE23663D2775455 /* SierraTripCheckApp.swift */,
 				1EC02B74D22B0C30F29B8C83 /* TripViewModel.swift */,
 				C6DA91AD0CF07E4EAC2A2461 /* WeatherService.swift */,
+				AE6D908730CE600600122E17 /* Media.xcassets */,
 			);
 			path = SierraTripCheck;
 			sourceTree = "<group>";
@@ -163,6 +166,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AE6D908830CE600600122E17 /* Media.xcassets in Resources */,
 				AE6D908630CE4DE300122E17 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
